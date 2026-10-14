@@ -19,7 +19,7 @@ A full-stack web application that aggregates Formula 1 historical and current se
 
 ## 📅 Status
 
-This project is a personal learning build and is **actively in progress**.
+This project is a personal learning build.
 
 | Area | Status |
 | --- | --- |
