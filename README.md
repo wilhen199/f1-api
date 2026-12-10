@@ -167,7 +167,7 @@ pip install -r requirements.txt
 cp ../.env.example ../.env
 # then edit ../.env and fill in your F1COM_APIKEY
 
-uvicorn main:app --port 8000 -reload
+uvicorn main:app --port 8000 --reload
 ```
 
 The app will be available at `http://localhost:8000`.
@@ -197,10 +197,10 @@ Copy `.env.example` to `.env` and fill in the values below.
 > 3. Go to Network Tab and filter by api.formula1.com
 > 4. Refresh the page and look for the Request Headers section
 > 5. In the Request Headers section, find the `Apikey` header and copy its value (e.g., `ANaNNCYP5X5LfTP5y2S6iEzKz6kZufMy`).
->
+
 ---
 
-## 📄API Documentation
+## 📄 API Documentation
 
 Since the backend is built with FastAPI, interactive API docs are generated automatically — no extra setup needed. Once the app is running:
 
@@ -275,7 +275,7 @@ Browser
 
 ---
 
-## 🚀Best practices covered
+## 🚀 Best practices covered
 
 | Area | What's implemented |
 | --- | --- |
@@ -292,11 +292,20 @@ Browser
 
 ---
 
-## Show your support by adding a ⭐ to this repo
+## ☁️ Deployment notes
 
-## 📌Next steps — Automated AWS deployment with Terraform
+Both AWS deployment paths were completed as hands-on lab exercises:
 
-- 🚧 Manual deployment to AWS (ECS Fargate) — hands-on lab, not permanently hosted.
-- 📋 Automated deployment to AWS with Terraform (VPC, ECS, ALB, Secrets Manager, IAM) — hands-on lab, not permanently hosted.
+- ✅ **Manual deployment** — container image pushed to ECR and run on ECS Fargate behind an Application Load Balancer.
+- ✅ **Automated deployment** — the `deploy.yml` workflow authenticates to AWS via OIDC and uses Terraform to provision the full stack (VPC, ECS, ALB, SSM Parameter Store, IAM) on every push to `main`.
+
+> The infrastructure is **not kept running permanently** to avoid unnecessary costs. To redeploy, push a commit to `main`.
+
+### 🔭 Possible future improvements
+
+- HTTPS on the ALB with an ACM certificate and a custom domain.
+- Auto scaling for the ECS service.
 
 ---
+
+## Show your support by adding a ⭐ to this repo
